@@ -207,3 +207,53 @@ document.addEventListener('DOMContentLoaded', () => {
     AppController.init();
     AppView.code.updateDisplay(AppModel.code.getCode());
 });
+// -----------------------------
+// Verification Code Functionality
+// -----------------------------
+let verificationCode = [];
+const codeLength = 4;
+
+function addDigit(digit) {
+    if (verificationCode.length < codeLength) {
+        verificationCode.push(digit);
+        updateCodeDisplay();
+    }
+}
+
+function deleteDigit() {
+    if (verificationCode.length > 0) {
+        verificationCode.pop();
+        updateCodeDisplay();
+    }
+}
+
+function clearDigit() {
+    verificationCode = [];
+    updateCodeDisplay();
+}
+
+function updateCodeDisplay() {
+    const codeDisplay = document.getElementById('codeDisplay');
+    if (!codeDisplay) return;
+
+    const digitBoxes = codeDisplay.querySelectorAll('.digit-box');
+
+    for (let i = 0; i < digitBoxes.length; i++) {
+        if (i < verificationCode.length) {
+            digitBoxes[i].textContent = verificationCode[i];
+            digitBoxes[i].classList.add('bg-blue-50');
+        } else {
+            digitBoxes[i].textContent = '-';
+            digitBoxes[i].classList.remove('bg-blue-50');
+        }
+    }
+}
+
+function verifyCode() {
+    if (verificationCode.length === codeLength) {
+        alert('Code verified successfully! Redirecting to main interface...');
+        switchScreen(7);
+    } else {
+        alert('Please enter the complete 4-digit code.');
+    }
+}
