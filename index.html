@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SALBA Prototype</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="input.css">
+</head>
+
+
+    <!-- Modal Overlay -->
+   <div id="modalOverlay" class="fixed inset-0 hidden z-40" style="background-color: #1b4552; opacity: 0.5;"></div>
+
+
+    <!-- Modal Container -->
+    <div id="modalContainer" class="fixed inset-0 flex items-center justify-center hidden z-50">
+        <!-- Loading Screen Modal -->
+        <div id="modal-screen1" class="modal-content w-screen h-screen hidden fixed inset-0" style="background: #1b4552; margin: auto; width: 100%; height: 100%;">
+            <div class="text-center text-white h-full flex flex-col items-center justify-center">
+                <img src="1.png" alt="SALBA Logo" class="mx-auto mb-8" style="max-width: 150px; height: auto;">
+                <p class="text-lg mb-2">Loading...</p>
+                <p class="text-opacity-70 text-sm">Preparing your safety app</p>
+                <div class="mt-8 w-64 mx-auto bg-white bg-opacity-20 rounded-full h-2">
+                    <div id="progressBar" class="bg-white h-2 rounded-full" style="animation: loadingProgress 3s ease-in-out forwards;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Location Access Modal -->
+        <div id="modal-screen2" class="modal-content bg-white rounded-2xl w-full max-w-md hidden p-8">
+            <div class="text-center">
+                <h1 class="text-5xl font-bold text-blue-700 mb-6">SALBA</h1>
+                <i class="fas fa-location-dot text-blue-500 text-5xl mb-4 block"></i>
+                <h2 class="text-2xl font-bold text-gray-800 mb-2">Allow Location?</h2>
+                <p class="text-gray-600 mb-8 text-sm">Find evacuation centers near you and get accurate navigation.</p>
+                <div class="mb-6">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-gray-700">Precise:</span>
+                        <span class="font-bold text-blue-600">On</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-2.5">
+                        <div class="bg-blue-600 h-2.5 rounded-full" style="width: 100%"></div>
+                    </div>
+                </div>
+                <div class="space-y-3">
+                    <button onclick="switchScreen(3)" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-xl transition duration-300">Allow Once</button>
+                    <button onclick="switchScreen(3)" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-4 rounded-xl transition duration-300">Allow While Using</button>
+                    <button onclick="switchScreen(3)" class="w-full bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-3 px-4 rounded-xl transition duration-300">Don't Allow</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Login/Signup Modal -->
+        <div id="modal-screen3" class="modal-content bg-white rounded-2xl w-full max-w-md hidden p-8">
+            <div class="text-center">
+                <h1 class="text-5xl font-bold text-blue-700 mb-6">SALBA</h1>
+                <h2 class="text-2xl font-bold text-gray-800 mb-6">Get started</h2>
+                <div class="space-y-3 mb-6">
+                    <button onclick="switchScreen(4)" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-xl transition duration-300">Create Account</button>
+                    <button onclick="switchScreen(5)" class="w-full border-2 border-blue-600 text-blue-600 hover:bg-blue-50 font-bold py-3 px-4 rounded-xl transition duration-300">Log in</button>
+                </div>
+                <p class="text-gray-500 text-xs">By continuing you agree to <a href="#" class="text-blue-600 hover:underline">Terms</a> and <a href="#" class="text-blue-600 hover:underline">Privacy</a></p>
+            </div>
+        </div>
+
+        <!-- Create Account Modal -->
+        <div id="modal-screen4" class="modal-content bg-white rounded-2xl w-full max-w-md hidden p-8">
+            <div class="text-center">
+                <h1 class="text-5xl font-bold text-blue-700 mb-6">SALBA</h1>
+                <h2 class="text-2xl font-bold text-gray-800 mb-6">Create Account</h2>
+                <div class="space-y-3 mb-4">
+                    <button class="w-full border-2 border-gray-300 hover:bg-gray-50 text-gray-800 font-bold py-3 px-4 rounded-xl transition duration-300 flex items-center justify-center">
+                        <i class="fab fa-google text-red-500 mr-2"></i>Google
+                    </button>
+                    <button class="w-full border-2 border-gray-300 hover:bg-gray-50 text-gray-800 font-bold py-3 px-4 rounded-xl transition duration-300 flex items-center justify-center">
+                        <i class="fab fa-apple text-gray-800 mr-2"></i>Apple
+                    </button>
+                </div>
+                <div class="flex items-center my-4">
+                    <div class="flex-grow border-t border-gray-300"></div>
+                    <span class="mx-2 text-gray-500 text-sm">OR</span>
+                    <div class="flex-grow border-t border-gray-300"></div>
+                </div>
+                <button onclick="switchScreen(5)" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-xl transition duration-300 mb-3">Log in</button>
+            </div>
+        </div>
+
+        <!-- Mobile Number Modal -->
+        <div id="modal-screen5" class="modal-content bg-white rounded-2xl w-full max-w-md hidden p-8">
+            <div class="text-center">
+                <h1 class="text-5xl font-bold text-blue-700 mb-6">SALBA</h1>
+                <h2 class="text-2xl font-bold text-gray-800 mb-2">Mobile Number</h2>
+                <p class="text-gray-600 mb-6">We need this to verify your account</p>
+                <div class="mb-6">
+                    <div class="flex items-center border-2 border-blue-500 rounded-xl p-4">
+                        <span class="text-gray-700 mr-2">+63</span>
+                        <input type="tel" id="mobileNumber" placeholder="Number" class="w-full text-lg focus:outline-none">
+                    </div>
+                </div>
+                <button onclick="switchScreen(6)" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-xl transition duration-300">Continue</button>
+            </div>
+        </div>
+
+        <!-- Verification Modal -->
+        <div id="modal-screen6" class="modal-content bg-white rounded-2xl w-full max-w-md hidden p-8">
+            <div class="text-center">
+                <h1 class="text-5xl font-bold text-blue-700 mb-6">SALBA</h1>
+                <h2 class="text-2xl font-bold text-gray-800 mb-2">Verify Code</h2>
+                <p class="text-gray-600 mb-6 text-sm">Enter 4-digit code sent to +6399999999</p>
+                <div class="flex justify-center space-x-3 mb-6" id="codeDisplay">
+                    <div class="digit-box border-2 border-blue-500 rounded-lg flex items-center justify-center text-2xl font-bold">-</div>
+                    <div class="digit-box border-2 border-blue-500 rounded-lg flex items-center justify-center text-2xl font-bold">-</div>
+                    <div class="digit-box border-2 border-blue-500 rounded-lg flex items-center justify-center text-2xl font-bold">-</div>
+                    <div class="digit-box border-2 border-blue-500 rounded-lg flex items-center justify-center text-2xl font-bold">-</div>
+                </div>
+                <div class="grid grid-cols-3 gap-3 max-w-xs mx-auto mb-6">
+                    <button onclick="addDigit(1)" class="keypad-btn bg-gray-100 hover:bg-gray-200 rounded-lg text-2xl font-bold">1</button>
+                    <button onclick="addDigit(2)" class="keypad-btn bg-gray-100 hover:bg-gray-200 rounded-lg text-2xl font-bold">2</button>
+                    <button onclick="addDigit(3)" class="keypad-btn bg-gray-100 hover:bg-gray-200 rounded-lg text-2xl font-bold">3</button>
+                    <button onclick="addDigit(4)" class="keypad-btn bg-gray-100 hover:bg-gray-200 rounded-lg text-2xl font-bold">4</button>
+                    <button onclick="addDigit(5)" class="keypad-btn bg-gray-100 hover:bg-gray-200 rounded-lg text-2xl font-bold">5</button>
+                    <button onclick="addDigit(6)" class="keypad-btn bg-gray-100 hover:bg-gray-200 rounded-lg text-2xl font-bold">6</button>
+                    <button onclick="addDigit(7)" class="keypad-btn bg-gray-100 hover:bg-gray-200 rounded-lg text-2xl font-bold">7</button>
+                    <button onclick="addDigit(8)" class="keypad-btn bg-gray-100 hover:bg-gray-200 rounded-lg text-2xl font-bold">8</button>
+                    <button onclick="addDigit(9)" class="keypad-btn bg-gray-100 hover:bg-gray-200 rounded-lg text-2xl font-bold">9</button>
+                    <button onclick="clearDigit()" class="keypad-btn bg-red-100 hover:bg-red-200 text-red-600 rounded-lg text-xl flex items-center justify-center"><i class="fas fa-times"></i></button>
+                    <button onclick="addDigit(0)" class="keypad-btn bg-gray-100 hover:bg-gray-200 rounded-lg text-2xl font-bold">0</button>
+                    <button onclick="deleteDigit()" class="keypad-btn bg-blue-100 hover:bg-blue-200 text-blue-600 rounded-lg text-xl flex items-center justify-center"><i class="fas fa-arrow-left"></i></button>
+                </div>
+                <button onclick="verifyCode()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-xl transition duration-300">Verify</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Interface Screen -->
+    <div id="mainApp" class="hidden">
+
+        <div class="min-h-screen bg-gray-100">
+            <!-- Header -->
+            <header class="bg-blue-700 text-white p-4">
+                <div class="flex items-center justify-between">
+                    <h1 class="text-2xl font-bold">SALBA</h1>
+                    <div class="flex items-center space-x-4">
+                        <button class="p-2 hover:bg-blue-600 rounded-full">
+                            <i class="fas fa-bell text-xl"></i>
+                        </button>
+                        <button class="p-2 hover:bg-blue-600 rounded-full">
+                            <i class="fas fa-user text-xl"></i>
+                        </button>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Main Content -->
+            <main class="p-4">
+                <!-- Dashboard Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                    <!-- Emergency Contacts -->
+                    <div class="bg-white rounded-2xl shadow-lg p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="bg-red-100 p-3 rounded-xl mr-4">
+                                <i class="fas fa-address-book text-red-600 text-2xl"></i>
+                            </div>
+                            <h2 class="text-xl font-bold text-gray-800">Emergency Contacts</h2>
+                        </div>
+                        <p class="text-gray-600 mb-4">Quick access to emergency services and personal contacts</p>
+                        <button class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-6 rounded-xl transition duration-300">
+                            View Contacts
+                        </button>
+                    </div>
+                    
+                    <!-- Risk Prevention Guidelines -->
+                    <div class="bg-white rounded-2xl shadow-lg p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="bg-yellow-100 p-3 rounded-xl mr-4">
+                                <i class="fas fa-shield-alt text-yellow-600 text-2xl"></i>
+                            </div>
+                            <h2 class="text-xl font-bold text-gray-800">Risk Prevention Guidelines</h2>
+                        </div>
+                        <p class="text-gray-600 mb-4">Safety measures for different types of disasters</p>
+                        <button class="w-full bg-yellow-600 hover:bg-yellow-700 text-white font-bold py-3 px-6 rounded-xl transition duration-300">
+                            View Guidelines
+                        </button>
+                    </div>
+                    
+                    <!-- Add Location -->
+                    <div class="bg-white rounded-2xl shadow-lg p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="bg-green-100 p-3 rounded-xl mr-4">
+                                <i class="fas fa-map-marked-alt text-green-600 text-2xl"></i>
+                            </div>
+                            <h2 class="text-xl font-bold text-gray-800">Add Location</h2>
+                        </div>
+                        <p class="text-gray-600 mb-4">Save important locations for quick access during emergencies</p>
+                        <button class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-xl transition duration-300">
+                            Add New Location
+                        </button>
+                    </div>
+                    
+                    <!-- First Aid Tips -->
+                    <div class="bg-white rounded-2xl shadow-lg p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="bg-blue-100 p-3 rounded-xl mr-4">
+                                <i class="fas fa-first-aid text-blue-600 text-2xl"></i>
+                            </div>
+                            <h2 class="text-xl font-bold text-gray-800">First Aid Tips</h2>
+                        </div>
+                        <p class="text-gray-600 mb-4">Essential first aid instructions for emergencies</p>
+                        <button class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-xl transition duration-300">
+                            View Tips
+                        </button>
+                    </div>
+                    
+                    <!-- Account Settings -->
+                    <div class="bg-white rounded-2xl shadow-lg p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="bg-purple-100 p-3 rounded-xl mr-4">
+                                <i class="fas fa-cog text-purple-600 text-2xl"></i>
+                            </div>
+                            <h2 class="text-xl font-bold text-gray-800">Account Settings</h2>
+                        </div>
+                        <p class="text-gray-600 mb-4">Manage your account preferences and security</p>
+                        <button class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 px-6 rounded-xl transition duration-300">
+                            Open Settings
+                        </button>
+                    </div>
+                    
+                    <!-- Guidelines -->
+                    <div class="bg-white rounded-2xl shadow-lg p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="bg-indigo-100 p-3 rounded-xl mr-4">
+                                <i class="fas fa-book text-indigo-600 text-2xl"></i>
+                            </div>
+                            <h2 class="text-xl font-bold text-gray-800">Guidelines</h2>
+                        </div>
+                        <p class="text-gray-600 mb-4">Comprehensive disaster preparedness guidelines</p>
+                        <button class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition duration-300">
+                            Read Guidelines
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Evacuation Features -->
+                <div class="bg-white rounded-2xl shadow-lg p-6 mb-8">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6">Evacuation Assistance</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="border-2 border-blue-200 rounded-xl p-5">
+                            <div class="flex items-center mb-4">
+                                <div class="bg-blue-100 p-3 rounded-xl mr-4">
+                                    <i class="fas fa-broadcast-tower text-blue-600 text-xl"></i>
+                                </div>
+                                <h3 class="font-bold text-gray-800">SNS Notification</h3>
+                            </div>
+                            <p class="text-gray-600">Receive real-time emergency alerts and notifications</p>
+                        </div>
+                        
+                        <div class="border-2 border-green-200 rounded-xl p-5">
+                            <div class="flex items-center mb-4">
+                                <div class="bg-green-100 p-3 rounded-xl mr-4">
+                                    <i class="fas fa-map-marker-alt text-green-600 text-xl"></i>
+                                </div>
+                                <h3 class="font-bold text-gray-800">Select Evacuation Center</h3>
+                            </div>
+                            <p class="text-gray-600">Find and choose the nearest evacuation center</p>
+                        </div>
+                        
+                        <div class="border-2 border-purple-200 rounded-xl p-5">
+                            <div class="flex items-center mb-4">
+                                <div class="bg-purple-100 p-3 rounded-xl mr-4">
+                                    <i class="fas fa-route text-purple-600 text-xl"></i>
+                                </div>
+                                <h3 class="font-bold text-gray-800">Show Route, Distance & Time</h3>
+                            </div>
+                            <p class="text-gray-600">Get navigation details to your chosen evacuation center</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Disaster Prone Areas -->
+                <div class="bg-white rounded-2xl shadow-lg p-6">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6">Disaster Prone Areas</h2>
+                    <div class="mb-6">
+                        <p class="text-gray-600 mb-4">Depends on what type of disaster</p>
+                        <div class="flex flex-wrap gap-4 mb-6">
+                            <button class="px-4 py-2 bg-red-100 text-red-700 rounded-full font-medium">Flood</button>
+                            <button class="px-4 py-2 bg-yellow-100 text-yellow-700 rounded-full font-medium">Earthquake</button>
+                            <button class="px-4 py-2 bg-blue-100 text-blue-700 rounded-full font-medium">Typhoon</button>
+                            <button class="px-4 py-2 bg-orange-100 text-orange-700 rounded-full font-medium">Fire</button>
+                            <button class="px-4 py-2 bg-gray-100 text-gray-700 rounded-full font-medium">Volcano</button>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-100 rounded-xl p-6">
+                        <h3 class="font-bold text-gray-800 mb-4">Disaster Prone Areas Map</h3>
+                        <div class="h-64 bg-gradient-to-r from-blue-400 to-green-400 rounded-lg flex items-center justify-center">
+                            <div class="text-center text-white">
+                                <i class="fas fa-map text-4xl mb-2"></i>
+                                <p>Interactive Map Display</p>
+                                <p class="text-sm">Showing disaster-prone areas based on selection</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+            
+            <!-- Bottom Navigation -->
+            <nav id="bottomNav" class="bg-white border-t border-gray-200 fixed bottom-0 left-0 right-0 p-4 hidden">
+                <div class="flex justify-around">
+                    <button class="flex flex-col items-center text-blue-700">
+                        <i class="fas fa-home text-xl mb-1"></i>
+                        <span class="text-xs">Home</span>
+                    </button>
+                    <button class="flex flex-col items-center text-gray-500">
+                        <i class="fas fa-map text-xl mb-1"></i>
+                        <span class="text-xs">Map</span>
+                    </button>
+                    <button class="flex flex-col items-center text-gray-500">
+                        <i class="fas fa-bell text-xl mb-1"></i>
+                        <span class="text-xs">Alerts</span>
+                    </button>
+                    <button class="flex flex-col items-center text-gray-500">
+                        <i class="fas fa-user text-xl mb-1"></i>
+                        <span class="text-xs">Profile</span>
+                    </button>
+                </div>
+            </nav>
+            
+            <div class="pb-20"></div> <!-- Spacer for bottom nav -->
+        </div>
+    </div>
+    </div> <!-- Close mainApp -->
+
+    <!-- JavaScript Files -->
+    <script src="js/model.js"></script>
+    <script src="js/view.js"></script>
+    <script src="js/controller.js"></script>
+</body>
+</html>
